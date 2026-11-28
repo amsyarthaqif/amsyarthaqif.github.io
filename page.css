@@ -1,0 +1,116 @@
+/* What sits inside a visual and the kit lacks: the iPhone shape, the screen fan and the demo frame. */
+
+/* an iPhone-shaped frame; --w is its width, everything else follows from it */
+.phone { --w: 300px; position: relative; flex: none; width: var(--w); padding: calc(var(--w) * .028); border-radius: calc(var(--w) * .165); background: #0b0c0e; box-shadow: 0 0 0 1px rgb(255 255 255 / .18) inset, 0 24px 48px -28px rgb(11 12 14 / .55); }
+.phone__screen { position: relative; overflow: hidden; border-radius: calc(var(--w) * .138); background: #eef0f3; }
+.phone__bar { position: relative; aspect-ratio: 393 / 47; background: #eef0f3; }
+.phone__bar::after { content: ""; position: absolute; left: 50%; top: 22%; width: 31%; height: 66%; transform: translateX(-50%); border-radius: 99px; background: #0b0c0e; }
+.phone__view { position: relative; aspect-ratio: 393 / 771; overflow: hidden; }
+.phone__view > img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; }
+.phone__view > iframe { position: absolute; left: 0; top: 0; width: 393px; height: 771px; border: 0; transform-origin: 0 0; background: #eef0f3; opacity: 0; }
+.phone__view > iframe.is-ready { opacity: 1; }
+.phone__home { aspect-ratio: 393 / 24; background: #fff; }
+.phone__home::after { content: ""; display: block; width: 34%; height: 21%; margin: 0 auto; position: relative; top: 42%; border-radius: 99px; background: #0b0c0e; }
+
+/* hero: three screens rising out of the frame, fading at its foot */
+.hero__window { position: relative; overflow: hidden; background: #dee3f0; -webkit-mask-image: linear-gradient(#000 82%, transparent); mask-image: linear-gradient(#000 82%, transparent); }
+.fan { position: absolute; inset: 24px 0 auto; display: flex; justify-content: center; align-items: flex-start; gap: 40px; }
+.fan .phone { --w: 268px; }
+.fan .phone:not(:nth-child(2)) { margin-top: 48px; }
+/* real iPhone screenshots bring their own status bar, so they fill the whole screen */
+.phone--shot .phone__view { aspect-ratio: 923 / 2000; }
+@media (max-width: 899px) { .fan { gap: 3vw; } .fan .phone { --w: 26vw; } .fan .phone:not(:nth-child(2)) { margin-top: 6vw; } }
+
+/* the demo and the screen sections: words beside phones, as tall as one screen */
+.show { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; align-items: start; }
+.show__text { grid-column: 1 / span 5; display: grid; gap: var(--s-4); justify-items: start; }
+.show__media { grid-column: 6 / -1; display: flex; justify-content: space-between; gap: var(--s-6); }
+#demo .show__media { justify-content: flex-end; }
+.show__media .phone { --w: min(300px, calc((100svh - 190px) * .46)); }
+.points { list-style: none; margin: 0; padding: 0; width: 100%; max-width: 440px; justify-self: start; }
+.points li { padding: var(--s-3) 0; border-top: 1px solid var(--line); font-size: 16px; }
+@media (max-width: 1023px) {
+  .show { grid-template-columns: 1fr; row-gap: var(--s-6); }
+  .show > .show__text, .show > .show__media { grid-column: 1; grid-row: auto; }
+  .show > .show__media { justify-content: center; }
+  .show__media .phone, #demo .phone { --w: min(280px, calc((50% - 8px))); }
+  .show__media--one .phone, #demo .phone { --w: min(300px, 78%); }
+}
+
+/* on a narrow phone the demo opens full screen instead of a phone inside a phone */
+.only-narrow { display: none; }
+@media (max-width: 639px) { .only-narrow { display: inline-flex; } .only-wide { display: none; } .btn.only-narrow { justify-content: center; align-self: stretch; } }
+
+.legal-note { max-width: 70ch; }
+
+/* one look for each button everywhere, light ground or dark */
+.btn--secondary { background: transparent; }
+.footer.footer--dark .btn--primary { background: #1f2de6; color: #fff; }
+.app-icon { display: block; border-radius: 18px; margin-bottom: 20px; }
+
+/* the closing word keeps its full letters */
+.footer .close__word { line-height: 1.2; overflow: visible; }
+
+/* the app's two-colour name */
+.ry { color: var(--p-accent); }
+.footer--dark .ry { color: var(--p-inv-accent); }
+
+/* room for the phones' shadows inside the sideways area, and the demo phone centred on small screens */
+.slide { padding: 4px 20px 36px 0; }
+.pager { margin-top: -12px; }
+@media (min-width: 1024px) { #demo .show__media { justify-content: center; } }
+@media (max-width: 1023px) { #demo .show__media { justify-content: center; } .slide { padding-inline: 0; } }
+
+/* a phone picture is a button: press it and the real app takes its place */
+.tap { position: absolute; inset: 0; z-index: 1; display: flex; justify-content: center; align-items: flex-end; padding: 0 0 22%; border: 0; background: transparent; cursor: pointer; }
+.tap span { display: inline-flex; align-items: center; height: 36px; padding: 0 16px; border-radius: 99px; background: #1f2de6; color: #fff; font: 500 14px/1 var(--font-text); box-shadow: 0 10px 22px -10px rgb(11 12 14 / .7); transition: transform .2s; }
+.tap:hover span { transform: translateY(-2px); }
+.tap:focus-visible { outline: 3px solid #1f2de6; outline-offset: -3px; }
+.fan .tap { align-items: flex-start; padding-top: 70%; }
+.phone__view > iframe { z-index: 2; pointer-events: none; }
+.phone__view > iframe.is-ready { pointer-events: auto; }
+.phone__view.is-loading .tap span { opacity: .75; }
+.phone__view.is-live .tap { display: none; }
+
+/* the one demo: words and the pop-up note on the left, the phone on the right */
+#demo .show__media { justify-content: center; }
+#demo .phone { --w: min(360px, calc((100svh - 170px) * .465)); }
+.note-spot { width: 100%; max-width: 440px; min-height: 230px; }
+.tip { padding: 24px; border-radius: 22px; background: var(--p-bg); animation: pop .35s cubic-bezier(.2, .8, .2, 1); }
+.tip[hidden] { display: none; }
+.tip h3 { margin: 0; font: 500 24px/1.2 var(--font-display); }
+.tip p { margin: 10px 0 0; color: var(--p-ink); }
+.tip__ok { margin-top: 16px; height: 44px; padding: 0 22px; border: 0; border-radius: 99px; background: #1f2de6; color: #fff; font: 500 15px/1 var(--font-text); cursor: pointer; }
+@keyframes pop { from { opacity: 0; transform: translateY(14px) scale(.96); } }
+@media (prefers-reduced-motion: reduce) { .tip { animation: none; } }
+@media (max-width: 1023px) {
+  #demo .show__media { justify-content: center; }
+  #demo .phone { --w: min(340px, 88vw); }
+  /* no room beside the phone: the note floats at the bottom of the window while the demo is in view */
+  .note-spot { min-height: 0; }
+  .tip { position: fixed; left: 16px; right: 16px; bottom: 16px; z-index: 30; margin-inline: auto; max-width: 420px; box-shadow: 0 24px 50px -20px rgb(11 12 14 / .5); background: #fff; }
+  .tip.is-away { display: none; }
+}
+
+/* the first picture sits on a sand background (owner's choice) */
+.hero--centred .hero__window { background: #d9ccb6; }
+
+/* the three phones show whole (owner's choice): the top section grows instead of cutting them at one screen,
+   and each phone is sized so that all of it fits in the window once you scroll to it */
+main > .hero.hero--centred { height: auto; min-height: 0; padding-bottom: var(--s-7); }
+.hero.hero--centred > .wrap, .hero.hero--centred > .wrap > .hero-text { height: auto; }
+.hero--centred .hero__window { flex: none; min-height: 0; padding: 40px 16px; -webkit-mask-image: none; mask-image: none; }
+.hero--centred .fan { position: static; }
+.hero--centred .fan .phone { --w: min(268px, 26vw, calc((100svh - 150px) * .45)); }
+@media (max-width: 899px) {
+  .hero--centred .hero__window { padding: 24px 12px; }
+  .hero--centred .fan { gap: 2vw; }
+  .hero--centred .fan .phone { --w: 25vw; }
+}
+
+/* a plain warning under the demo heading (owner asked) */
+.demo-note { max-width: 440px; margin: 0; padding: 12px 16px; border-radius: 14px; background: var(--p-bg); color: var(--p-ink); font-size: 15px; }
+
+/* small label at the foot of the three-phone picture (owner asked); dark enough to read on the sand */
+.shot-note { margin: 24px 0 0; text-align: center; font: 400 14px/1.4 var(--font-text); color: #2b2418; }
+@media (max-width: 899px) { .shot-note { margin-top: 16px; font-size: 13px; } }

@@ -1,0 +1,178 @@
+<!doctype html>
+<!-- PLAN
+ 1 kind: software (DIALry, an iPhone app that logs which watch you wear), page type software
+ 2 deal: hero centred (three app screens in the window), nav-centre, footer-dark, close-word, rhythm surface-pairs, buttons solid,
+   mark dots, one section with one live phone and pop-up notes (owner asked), effect none. Palette: the app's own colours (pale grey-white ground, DIALry blue), so
+   the page and the screens read as one product. Pairing funnel, the app's own faces.
+ 3 hero (1): centred, the three screens | use
+ 4 demo (1): words beside the live demo in a phone | use
+ 5 screens (1): collection and history screens | use
+ 6 stats (1): stats and share card screens, iris-opens | use
+ 7 faq (1): five answers, open | type
+ 8 footer.closing (1): close-word, footer-dark
+ Voice: plain, a collector's own nouns (wear, wrist time, watch). No claims the app does not do.
+-->
+<html lang="en" data-type="software" data-radius="round" data-buttons="solid" data-motion>
+<head>
+<meta charset="utf-8">
+<script src="/coi.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>DIALry: watch wear log for collectors</title>
+<meta name="description" content="An iPhone app that records which watch you wear, for how long, and what that adds up to. Try it in your browser.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="DIALry: watch wear log for collectors">
+<meta property="og:description" content="Log a wear in one tap. Try the app in your browser.">
+<meta property="og:image" content="https://amsyarthaqif.github.io/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#eef0f3">
+<meta name="site-kind" content="software">
+<meta name="page-type" content="software">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@400..700&family=Funnel+Sans:wght@400..600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" crossorigin>
+<link rel="stylesheet" href="assets/system.css">
+<link rel="stylesheet" href="assets/ui/cards.css">
+<link rel="stylesheet" href="assets/motion/motion.css">
+<link rel="stylesheet" href="assets/backgrounds/backgrounds.css">
+<link rel="stylesheet" href="assets/layout/layout.css">
+<link rel="stylesheet" href="assets/icons/icon.css">
+<style>
+:root {
+  --p-bg: #eef0f3; --p-surface: #ffffff; --p-ink: #0b0c0e; --p-muted: #3d434c;
+  --p-accent: #1f2de6; --p-accent-ink: #ffffff; --p-action: #1f2de6; --p-action-ink: #ffffff;
+  --p-inv-bg: #0b0c10; --p-inv-surface: #15171d; --p-inv-ink: #f2f4f8; --p-inv-muted: #a3aab6;
+  --p-inv-accent: #8794ff; --p-inv-accent-ink: #0b0c10; --p-inv-action: #8794ff; --p-inv-action-ink: #0b0c10;
+  --font-display: "Funnel Display", system-ui, sans-serif;
+  --font-text: "Funnel Sans", system-ui, sans-serif;
+  --font-mono: "DM Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --display-weight: 500;
+  --display-tracking: -0.03em;
+  --display-tracking-xl: -0.04em;
+  --ly-scale: 0.98;
+}
+</style>
+<link rel="stylesheet" href="page.css">
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<script src="assets/backgrounds/backgrounds.js"></script>
+</head>
+<body>
+<!-- type: software
+     deal: hero centred, nav-centre, close-word, footer-dark, surface-pairs, solid, dots, grounds none
+     moments: none; one live phone in #demo (owner asked) -->
+<header class="nav nav--centre">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">Skip to content</a>
+    <a class="nav__logo" href="#top"><span class="mark" data-mark="dots" aria-hidden="true"></span><span>DIAL<span class="ry">ry</span></span></a>
+    <nav class="nav__links" aria-label="Main">
+      <div class="nav__item"><a class="nav__link" href="#demo">Demo</a></div>
+      <div class="nav__item"><a class="nav__link" href="#faq">Questions</a></div>
+    </nav>
+    <div class="nav__actions">
+      <a class="btn btn--primary" href="#demo">Try the demo</a>
+    </div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero hero--centred" data-enter aria-labelledby="hero-h">
+    <div class="wrap"><div class="hero-text">
+      <div class="hero__c">
+        <a class="pill" href="#faq"><span>Coming to iPhone</span><span class="muted">Not on the App Store yet</span></a>
+        <h1 id="hero-h">Watch wear log for collectors</h1>
+        <p class="hero__lead">Tap once when you put a watch on. DIALry adds up your wrist time, keeps your streak and awards 23 badges.</p>
+        <div class="btn-row"><a class="btn btn--primary" href="#demo">Try the demo</a><a class="btn btn--secondary" href="#faq">Read the questions</a></div>
+      </div>
+      <div class="hero__window">
+        <div class="fan">
+          <div class="phone phone--shot"><div class="phone__screen"><div class="phone__view"><img src="shots/real-share.webp?v=4" alt="A DIALry share card for a watch worn today" width="1179" height="2556"></div></div></div>
+          <div class="phone phone--shot"><div class="phone__screen"><div class="phone__view"><img src="shots/real-today.webp" alt="The DIALry Today screen with a GMT-Master II on the wrist" width="1179" height="2556" fetchpriority="high"><a class="tap" href="#demo" data-open-demo aria-label="Go to the demo"></a></div></div></div>
+          <div class="phone phone--shot"><div class="phone__screen"><div class="phone__view"><img src="shots/real-stats.webp" alt="The DIALry Stats screen with wears this year, badges and a wrist time heatmap" width="1179" height="2556"></div></div></div>
+        </div>
+        <p class="shot-note">Actual app screenshots (in development)</p>
+      </div>
+    </div></div>
+  </section>
+
+  <section class="section ground-surface" id="demo" aria-labelledby="demo-h">
+    <div class="wrap">
+      <div class="show">
+        <div class="show__text">
+          <h2 id="demo-h">Watch log demo</h2>
+          <p class="t-lead muted">One phone, the whole app. Tap around and a note pops up on each part.</p>
+          <p class="demo-note">The app in this demo might look different from the actual iPhone app.</p>
+          <div class="btn-row">
+            <button class="btn btn--secondary" type="button" data-demo-reset>Reset the demo</button>
+            <button class="btn btn--secondary" type="button" data-help>Explain this screen</button>
+          </div>
+          <div class="note-spot">
+            <aside class="tip" data-tip aria-live="polite" hidden>
+              <h3 data-tip-title></h3>
+              <p data-tip-text></p>
+              <button class="tip__ok" type="button" data-tip-close>Got it</button>
+            </aside>
+          </div>
+        </div>
+        <div class="show__media">
+          <div class="phone"><div class="phone__screen"><div class="phone__bar"></div>
+            <div class="phone__view" data-demo><img src="shots/today.webp" alt="The Today screen of the DIALry demo" width="786" height="1542" loading="lazy"><button class="tap" type="button" aria-label="Open the live demo"><span>Tap to try</span></button></div>
+            <div class="phone__home"></div>
+          </div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="faq" aria-labelledby="faq-h">
+    <div class="wrap">
+      <div class="grid">
+        <div class="section-head span-5"><h2 id="faq-h">Questions about DIALry</h2><img class="app-icon" src="shots/icon.png" alt="The DIALry app icon" width="96" height="96" loading="lazy"></div>
+        <div class="faq span-7 start-6">
+          <div class="faq__item"><h3>Can I download DIALry now?</h3><p>Not yet. It is coming to iPhone, and this page has a demo you can try today.</p></div>
+          <div class="faq__item"><h3>Where is my log stored?</h3><p>On your phone. There is no account, and Settings exports your log as a text backup.</p></div>
+          <div class="faq__item"><h3>Does the watch log demo keep my changes?</h3><p>No. Reloading or resetting it brings back the sample wears.</p></div>
+          <div class="faq__item"><h3>How is the demo different from the app?</h3><p>Reminders, vibration and the iPhone glass tab bar only work in the iPhone app.</p></div>
+          <div class="faq__item"><h3>Can DIALry track two watches at once?</h3><p>Yes. Double wristing puts a second watch on and shares both as one card.</p></div>
+          <div class="faq__item"><h3>Is DIALry linked to a watch brand?</h3><p>No. DIALry is an independent app. Brand names belong to their owners.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer closing footer--dark ground-inverse" id="contact" aria-labelledby="close-h">
+  <div class="wrap">
+    <div class="closing__cta close--word">
+      <div class="section-head--split">
+        <div><h2 id="close-h">Log today's watch</h2><p class="t-lead">The demo opens in your browser, with nothing to install.</p></div>
+        <a class="btn btn--primary" href="#demo">Try the demo</a>
+      </div>
+      <p class="close__word" aria-hidden="true">DIALry</p>
+    </div>
+    <div class="closing__links">
+      <div class="grid">
+        <div class="span-4 stack-4">
+          <a class="nav__logo" href="#top"><span class="mark" data-mark="dots" aria-hidden="true"></span><span>DIAL<span class="ry">ry</span></span></a>
+          <p class="footer__lede">A wear log for your watches.</p>
+        </div>
+        <div class="span-2 start-9 footer__col"><h3>App</h3><ul><li><a href="#demo">Demo</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Help</h3><ul><li><a href="#faq">Questions</a></li><li><a href="#contact">Contact</a></li></ul></div>
+      </div>
+      <div class="footer__legal">
+        <span>&copy; 2026 DIALry, by Amsyar</span>
+        <span class="legal-note">Not affiliated with any watch brand. Product names are trademarks of their owners.</span>
+        <span class="legal-note">GMT-Master II product image in the demo &copy; Rolex.</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script type="module" src="assets/system.js"></script>
+<script type="module" src="assets/motion/motion.js"></script>
+<script type="module" src="assets/layout/layout.js"></script>
+<script src="page.js" defer></script>
+</body>
+</html>
