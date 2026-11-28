@@ -114,3 +114,9 @@ main > .hero.hero--centred { height: auto; min-height: 0; padding-bottom: var(--
 /* small label at the foot of the three-phone picture (owner asked); dark enough to read on the sand */
 .shot-note { margin: 24px 0 0; text-align: center; font: 400 14px/1.4 var(--font-text); color: #2b2418; }
 @media (max-width: 899px) { .shot-note { margin-top: 16px; font-size: 13px; } }
+/* the demo phone's top and bottom edges match the app (Blue by default; page.js follows the chosen appearance) */
+#demo .phone__screen, #demo .phone__view > iframe { background: var(--app-top, #131da6); }
+#demo .phone__bar { background: var(--app-top, #131da6); }
+#demo .phone__home { background: var(--app-bottom, #1f2cc8); }
+#demo .phone__home::after { background: var(--app-handle, #fff); }
+#demo .phone__home { position: relative; z-index: 3; margin-top: -2px; } /* hides a hairline above the strip */

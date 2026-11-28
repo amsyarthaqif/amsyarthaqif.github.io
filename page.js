@@ -56,6 +56,29 @@ function load() {
   frame.src = 'demo/';
 }
 
+// The strips above and below the app take the colour the app is showing there.
+const phone = view.closest('.phone');
+const colourAt = (doc, y) => {
+  for (let e = doc.elementFromPoint(4, y); e; e = e.parentElement) {
+    const c = frame.contentWindow.getComputedStyle(e).backgroundColor;
+    if (/^rgb\(/.test(c)) return c; // solid colours only
+  }
+  return null;
+};
+function matchEdges(doc) {
+  const top = colourAt(doc, 4), bottom = colourAt(doc, 767);
+  if (top) phone.style.setProperty('--app-top', top);
+  if (!bottom) return;
+  phone.style.setProperty('--app-bottom', bottom);
+  const [r, g, b] = bottom.match(/\d+/g).map(Number);
+  phone.style.setProperty('--app-handle', r * 0.3 + g * 0.6 + b * 0.1 > 150 ? '#0b0c0e' : '#fff'); // dark bar on light, white on dark
+}
+
+// While a note is open, the parts it talks about glow inside the app (see glow.js).
+let glowParts = null;
+import('./glow.js').then((m) => { glowParts = m.glow; });
+const glowNow = (doc = frame?.contentDocument) => { if (doc?.head) glowParts?.(doc, tip.hidden ? null : current?.[1]); };
+
 // Twice a second: reveal the app once it has drawn, then watch which screen is open.
 setInterval(() => {
   const doc = frame?.contentDocument;
@@ -69,21 +92,24 @@ setInterval(() => {
     view.classList.remove('is-loading');
     view.classList.add('is-live');
   }
+  matchEdges(doc);
   const path = frame.contentWindow.location.pathname.replace(/^\/demo/, '').replace(/\/$/, '');
   const note = NOTES.find(([address]) => address.test(path)) || null;
-  if (note === current) return;
-  current = note;
-  if (note && !seen.has(note)) { seen.add(note); showNote(note); }
-  else tip.hidden = true;
+  if (note !== current) {
+    current = note;
+    if (note && !seen.has(note)) { seen.add(note); showNote(note); }
+    else tip.hidden = true;
+  }
+  glowNow(doc); // every time, because the app may redraw a part
 }, 400);
 
 button.addEventListener('click', () => { if (!view.classList.contains('is-loading')) load(); });
-document.querySelector('[data-tip-close]').addEventListener('click', () => { tip.hidden = true; });
+document.querySelector('[data-tip-close]').addEventListener('click', () => { tip.hidden = true; glowNow(); });
 document.querySelector('[data-help]').addEventListener('click', () => { if (current) showNote(current); else if (!frame) load(); });
 // The demo's data lives in memory, so loading it again puts the sample entries back. The old page is removed first.
 document.querySelector('[data-demo-reset]').addEventListener('click', () => { frame?.remove(); frame = null; setTimeout(load, 300); });
 document.querySelector('[data-open-demo]')?.addEventListener('click', () => { if (!frame) load(); });
-document.addEventListener('keydown', (e) => { if (e.key === 'Escape') tip.hidden = true; });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { tip.hidden = true; glowNow(); } });
 
 // A floating note belongs to the demo: it steps aside when the demo is scrolled out of view.
 new IntersectionObserver(([entry]) => tip.classList.toggle('is-away', !entry.isIntersecting), { threshold: 0.15 }).observe(view);
