@@ -120,3 +120,8 @@ main > .hero.hero--centred { height: auto; min-height: 0; padding-bottom: var(--
 #demo .phone__home { background: var(--app-bottom, #1f2cc8); }
 #demo .phone__home::after { background: var(--app-handle, #fff); }
 #demo .phone__home { position: relative; z-index: 3; margin-top: -2px; } /* hides a hairline above the strip */
+/* the bottom section grows on short laptop screens instead of letting the big name cover the links */
+@media (min-width: 640px) {
+  footer.footer.closing { display: flex; flex-direction: column; height: auto; min-height: 100svh; }
+  footer.footer.closing > .wrap { flex: 1 0 auto; height: auto; grid-template-rows: minmax(max-content, 1fr) auto; }
+}
